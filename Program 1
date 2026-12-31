@@ -1,0 +1,36 @@
+# ATM PIN Verification and Cash Withdrawal
+
+pin = '1234'
+
+balance = float(input("Enter initial balance: "))
+card = input("Enter 12-digit card number: ")
+for i in range(1, 4):
+    entered_pin = input("Enter 4-digit PIN: ")
+
+    if entered_pin == "":
+        continue
+
+    if entered_pin == pin:
+        print("Login Successful!")
+        break
+    else:
+        print("Wrong PIN. Attempt", i, "of 3.")
+
+else:
+    print("Card Blocked!")
+    exit()
+
+amount = float(input("Enter amount to withdraw: "))
+
+if amount > 0 and amount <= balance:
+    balance -= amount
+
+    print("Withdrawn:", amount, "| New Balance:", balance)
+
+    # Masking the card number
+    masked_card = "XXXX-XXXX-" + card[-4:]
+
+    print("Receipt for Card:", masked_card)
+
+else:
+    print("Invalid withdrawal amount!")
